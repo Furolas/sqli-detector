@@ -21,3 +21,9 @@ dist/
 
 # IDE
 .vscode/
+
+# Datasets
+data/raw/*.csv
+data/processed/
+
+# Model artifacts are tracked separately
