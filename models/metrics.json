@@ -1,0 +1,58 @@
+{
+    "best_model": "Random Forest",
+    "selection_criteria": "F1-Score and Recall",
+    "validation_results": [
+        {
+            "Model": "Logistic Regression",
+            "Accuracy": 0.9983376623376623,
+            "Precision": 0.9982608695652174,
+            "Recall": 0.9989557953358859,
+            "F1-Score": 0.9986082115518441,
+            "ROC-AUC": 0.999916415171898,
+            "Training Time (s)": 0.7858232000144199,
+            "Prediction Time (s)": 0.01973500000895001
+        },
+        {
+            "Model": "Multinomial Naive Bayes",
+            "Accuracy": 0.944935064935065,
+            "Precision": 0.9417344173441734,
+            "Recall": 0.9676296554124608,
+            "F1-Score": 0.9545064377682403,
+            "ROC-AUC": 0.9904204518749248,
+            "Training Time (s)": 0.05383020002045669,
+            "Prediction Time (s)": 0.006847100012237206
+        },
+        {
+            "Model": "Random Forest",
+            "Accuracy": 0.9986493506493507,
+            "Precision": 0.9982617764644534,
+            "Recall": 0.9994778976679429,
+            "F1-Score": 0.9988694669101661,
+            "ROC-AUC": 0.9998401883211491,
+            "Training Time (s)": 4.039909899991471,
+            "Prediction Time (s)": 0.07549429999198765
+        }
+    ],
+    "test_results": {
+        "Accuracy": 0.9984417203407439,
+        "Precision": 0.9973962853671238,
+        "Recall": 1.0,
+        "F1-Score": 0.9986964456417833,
+        "ROC-AUC": 0.9996540399237839
+    },
+    "test_confusion_matrix": [
+        [
+            3865,
+            15
+        ],
+        [
+            0,
+            5746
+        ]
+    ],
+    "dataset_size": 64170,
+    "train_size": 44919,
+    "validation_size": 9625,
+    "test_size": 9626,
+    "sklearn_version": "1.7.2"
+}
