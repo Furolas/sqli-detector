@@ -88,20 +88,76 @@ Ayrı bir terminalde:
 ```powershell
 cd frontend
 npm ci
-npm run dev
+npm run dev -- --port 5173 --strictPort
 ```
 
 Web uygulaması: http://localhost:5173
 
 ### Modeli Yeniden Eğitme
 
-Veri setini kaynak bağlantısından indirerek `data/raw/sqli_dataset.csv` konumuna yerleştirin.
+Deneylerin gerçekleştirildiği ortam:
 
-Sırasıyla aşağıdaki notebook dosyalarını çalıştırın:
+- Windows 11
+- Python 3.10.0
+- Scikit-learn 1.7.2
+- Node.js 26.5.0
+- npm 12.0.2
 
-1. `notebooks/01_data_analysis.ipynb`
-2. `notebooks/02_model_development.ipynb`
+Python bağımlılıklarının sürümleri requirements.txt,
+frontend bağımlılıklarının sürümleri package-lock.json
+dosyasında sabitlenmiştir.
 
+#### Veri Seti
+
+Veri seti aşağıdaki konumda bulunmalıdır:
+
+`data/raw/sqli_dataset.csv`
+
+Kaynak: https://doi.org/10.17632/sx84kj3xfz.1
+
+Lisans: CC BY 4.0
+
+SHA-256:
+`0CBE84D443AE3C9B0CBF364C796AB255A72B7CA7137688E79C9A751BE092BB95`
+
+#### Notebook Çalıştırma Sırası
+
+1. Python sanal ortamını etkinleştirin.
+2. requirements.txt içerisindeki bağımlılıkları yükleyin.
+3. VS Code veya Jupyter Notebook ile .venv ortamını
+   kernel olarak seçin.
+4. 01_data_analysis.ipynb dosyasını açın.
+5. Restart Kernel ve Run All işlemlerini gerçekleştirin.
+6. 02_model_development.ipynb dosyasında aynı işlemleri
+   gerçekleştirin.
+
+Veri ayrımı ve ilgili model algoritmalarında
+random_state=42 kullanılmıştır.
+
+TF-IDF dönüştürücüsü yalnızca eğitim verileri üzerinde
+eğitilerek veri sızıntısı önlenmiştir.
+
+Yeniden eğitim sonucunda aşağıdaki dosyalar güncellenir:
+
+- models/sqli_model.joblib
+- models/metrics.json
+
+Beklenen veri dağılımı:
+
+| Veri kümesi | Kayıt sayısı |
+|---|---:|
+| Ham veri | 64.172 |
+| Temizlenmiş veri | 64.170 |
+| Eğitim | 44.919 |
+| Doğrulama | 9.625 |
+| Test | 9.626 |
+
+Donanım ve çalışma ortamına bağlı olarak eğitim ve
+tahmin süreleri farklılık gösterebilir.
+
+Hazır eğitilmiş model teslim paketinde bulunduğundan
+web uygulamasını çalıştırmak için yeniden eğitim
+yapılması zorunlu değildir.
 ## Testler
 
 Backend:
